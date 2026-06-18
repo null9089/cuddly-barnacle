@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image to 3D Model</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=3">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="controls-panel" aria-label="Model controls">
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">Python 3D Generator</p>
+          <h1>Image to 3D Model</h1>
+        </div>
+        <span class="status-pill" id="statusPill">Ready</span>
+      </div>
+
+      <form id="uploadForm" class="control-form">
+        <label class="upload-zone" id="uploadZone">
+          <input id="imageInput" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" required>
+          <span class="upload-title">Choose image</span>
+          <span class="upload-name" id="uploadName">PNG, JPG, WEBP, BMP</span>
+        </label>
+
+        <div class="image-preview-wrap" id="imagePreviewWrap" hidden>
+          <img id="imagePreview" alt="Selected image preview">
+        </div>
+
+        <label class="control-row">
+          <span>Mesh detail</span>
+          <output id="detailValue">96</output>
+          <input id="detailInput" name="detail" type="range" min="32" max="180" value="96">
+        </label>
+
+        <label class="control-row">
+          <span>Relief depth</span>
+          <output id="depthValue">0.55</output>
+          <input id="depthInput" name="depth" type="range" min="0.05" max="2" value="0.55" step="0.05">
+        </label>
+
+        <label class="control-row">
+          <span>Smoothing</span>
+          <output id="smoothingValue">1</output>
+          <input id="smoothingInput" name="smoothing" type="range" min="0" max="6" value="1">
+        </label>
+
+        <label class="control-row">
+          <span>Base thickness</span>
+          <output id="baseValue">0.08</output>
+          <input id="baseInput" name="baseThickness" type="range" min="0" max="0.5" value="0.08" step="0.01">
+        </label>
+
+        <label class="toggle-row">
+          <span>Invert height</span>
+          <input id="invertInput" name="invert" type="checkbox">
+        </label>
+
+        <div class="action-row">
+          <button class="primary-button" id="generateButton" type="submit">Generate Model</button>
+          <a class="secondary-button disabled" id="downloadButton" href="#" aria-disabled="true">Download OBJ</a>
+        </div>
+
+        <p class="message-box" id="messageBox" hidden></p>
+      </form>
+    </section>
+
+    <section class="viewer-panel" aria-label="3D preview">
+      <div class="viewer-toolbar">
+        <div>
+          <p class="eyebrow">Preview</p>
+          <h2 id="modelTitle">No model loaded</h2>
+        </div>
+        <div class="stats-row" id="statsRow">
+          <span>0 vertices</span>
+          <span>0 faces</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="modelCanvas" aria-label="Interactive 3D model preview"></canvas>
+        <div class="canvas-empty" id="canvasEmpty">
+          <strong>Upload an image</strong>
+          <span>The generated 3D model appears here.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/viewer.js') }}?v=3"></script>
+</body>
+</html>
